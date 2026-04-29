@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Mastery Program</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c10;
+    --surface: #0e1520;
+    --surface2: #141d2b;
+    --border: #1e2d42;
+    --amber: #f59e0b;
+    --amber-dim: #d97706;
+    --amber-glow: rgba(245,158,11,0.15);
+    --cyan: #06b6d4;
+    --cyan-dim: #0891b2;
+    --green: #10b981;
+    --red: #ef4444;
+    --text: #e2e8f0;
+    --text-dim: #64748b;
+    --text-muted: #334155;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(245,158,11,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,158,11,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,12,16,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    color: var(--amber);
+    text-transform: uppercase;
+  }
+
+  .logo span { color: var(--text-dim); font-weight: 400; }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .xp-bar-mini {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+
+  .xp-track {
+    width: 120px;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .xp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--amber-dim), var(--amber));
+    border-radius: 2px;
+    transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .rank-badge {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    border: 1px solid var(--amber);
+    color: var(--amber);
+    border-radius: 3px;
+    text-transform: uppercase;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    padding: 4rem 2rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .hero-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 1px;
+    background: var(--amber);
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--amber);
+  }
+
+  .hero-sub {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--amber);
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+
+  /* ─── PROGRESS PANEL ─── */
+  .progress-panel {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto 2rem;
+    padding: 0 2rem;
+  }
+
+  .xp-full-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .xp-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 140px;
+  }
+
+  .xp-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+
+  .xp-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--amber);
+  }
+
+  .xp-main-track {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .xp-main-fill-wrap {
+    background: var(--border);
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 0.5rem;
+  }
+
+  .xp-main-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--amber-dim), var(--amber), #fbbf24);
+    border-radius: 4px;
+    transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+    box-shadow: 0 0 12px rgba(245,158,11,0.4);
+  }
+
+  .milestone-dots {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .mdot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    transition: all 0.3s;
+  }
+
+  .mdot.earned {
+    background: var(--amber);
+    border-color: var(--amber);
+    box-shadow: 0 0 6px var(--amber);
+  }
+
+  .streak-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+  }
+
+  .streak-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--cyan);
+  }
+
+  /* ─── MAIN LAYOUT ─── */
+  .main {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem 6rem;
+  }
+
+  /* ─── SECTION TABS ─── */
+  .tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tab {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .tab:hover { color: var(--text); }
+
+  .tab.active {
+    color: var(--amber);
+    border-bottom-color: var(--amber);
+  }
+
+  /* ─── LEVEL CARDS ─── */
+  .levels-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .level-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .level-card:first-child { border-radius: 8px 8px 0 0; }
+  .level-card:last-child { border-radius: 0 0 8px 8px; }
+
+  .level-card.unlocked { border-color: var(--border); }
+  .level-card.active-level { border-color: var(--amber); border-left: 3px solid var(--amber); }
+  .level-card.completed { border-color: var(--green); border-left: 3px solid var(--green); }
+
+  .level-header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+
+  .level-header:hover { background: var(--surface2); }
+
+  .level-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    width: 32px;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .level-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .level-meta {
+    flex: 1;
+  }
+
+  .level-rank {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+
+  .level-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .level-desc {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    margin-top: 0.2rem;
+  }
+
+  .level-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+  }
+
+  .level-xp {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    text-align: right;
+  }
+
+  .level-xp strong {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    color: var(--amber);
+    display: block;
+  }
+
+  .level-progress-ring {
+    width: 36px;
+    height: 36px;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .ring-svg { transform: rotate(-90deg); }
+
+  .ring-bg { fill: none; stroke: var(--border); stroke-width: 3; }
+  .ring-fill { fill: none; stroke-width: 3; stroke-linecap: round; transition: stroke-dashoffset 0.6s; }
+
+  .chevron {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    transition: transform 0.3s;
+    margin-left: 0.5rem;
+  }
+
+  .level-card.open .chevron { transform: rotate(180deg); }
+
+  /* ─── LEVEL BODY ─── */
+  .level-body {
+    display: none;
+    padding: 0 1.5rem 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .level-card.open .level-body { display: block; }
+
+  .section-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 1.25rem 0 0.75rem;
+  }
+
+  /* Theory cards */
+  .theory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .theory-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem;
+    transition: border-color 0.2s;
+  }
+
+  .theory-card:hover { border-color: var(--amber-dim); }
+
+  .theory-icon { font-size: 1.2rem; margin-bottom: 0.5rem; }
+
+  .theory-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    color: var(--text);
+  }
+
+  .theory-text {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* Missions */
+  .mission-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .mission-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.85rem 1rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .mission-item:hover { background: var(--surface2); }
+  .mission-item.done { border-color: var(--green); background: rgba(16,185,129,0.05); }
+
+  .mission-check {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+    transition: all 0.2s;
+    font-size: 0.65rem;
+    color: transparent;
+  }
+
+  .mission-item.done .mission-check {
+    background: var(--green);
+    border-color: var(--green);
+    color: white;
+  }
+
+  .mission-text {
+    flex: 1;
+  }
+
+  .mission-name {
+    font-size: 0.8rem;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+  }
+
+  .mission-item.done .mission-name { color: var(--text-dim); text-decoration: line-through; }
+
+  .mission-detail {
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  .mission-xp {
+    font-size: 0.65rem;
+    color: var(--amber);
+    white-space: nowrap;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Boss challenge */
+  .boss-card {
+    background: rgba(239,68,68,0.05);
+    border: 1px solid rgba(239,68,68,0.3);
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-top: 1rem;
+  }
+
+  .boss-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .boss-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    border: 1px solid var(--red);
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+
+  .boss-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .boss-desc {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  .boss-reward {
+    margin-top: 0.75rem;
+    font-size: 0.7rem;
+    color: var(--amber);
+  }
+
+  /* Cheat sheet tab */
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+
+  .cheat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .cheat-header {
+    padding: 0.75rem 1rem;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .cheat-body {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .cheat-row {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.7rem;
+    line-height: 1.4;
+  }
+
+  .cheat-key {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1px 6px;
+    color: var(--cyan);
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 0.65rem;
+    align-self: flex-start;
+  }
+
+  .cheat-val {
+    color: var(--text-dim);
+    font-size: 0.7rem;
+  }
+
+  /* Desktop setup tab */
+  .setup-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .setup-step {
+    display: flex;
+    gap: 1.25rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .setup-step:last-child { border-bottom: none; }
+
+  .step-num-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    width: 32px;
+    flex-shrink: 0;
+  }
+
+  .step-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1.5px solid var(--amber);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--amber);
+    flex-shrink: 0;
+    background: var(--bg);
+  }
+
+  .step-line {
+    width: 1px;
+    flex: 1;
+    background: var(--border);
+    margin-top: 4px;
+    min-height: 20px;
+  }
+
+  .setup-step:last-child .step-line { display: none; }
+
+  .step-content { flex: 1; padding-top: 4px; }
+
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .step-body {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  .step-body strong { color: var(--text); }
+
+  .code-block {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    font-size: 0.7rem;
+    color: var(--cyan);
+    margin-top: 0.75rem;
+    overflow-x: auto;
+    line-height: 1.6;
+    white-space: pre;
+  }
+
+  .mindset-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .mindset-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem;
+  }
+
+  .mindset-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--amber);
+    margin-bottom: 0.4rem;
+  }
+
+  .mindset-card p {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--surface);
+    border: 1px solid var(--amber);
+    border-radius: 8px;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.75rem;
+    color: var(--text);
+    z-index: 999;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    max-width: 300px;
+    box-shadow: 0 0 30px rgba(245,158,11,0.2);
+  }
+
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  .toast-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    color: var(--amber);
+    margin-bottom: 0.2rem;
+  }
+
+  /* Tab panels */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .stats-row { gap: 1.25rem; }
+    .level-header { padding: 1rem; gap: 0.75rem; }
+    .cheat-grid { grid-template-columns: 1fr; }
+    .theory-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Animate in */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .level-card {
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .level-card:nth-child(1) { animation-delay: 0.05s; }
+  .level-card:nth-child(2) { animation-delay: 0.1s; }
+  .level-card:nth-child(3) { animation-delay: 0.15s; }
+  .level-card:nth-child(4) { animation-delay: 0.2s; }
+  .level-card:nth-child(5) { animation-delay: 0.25s; }
+  .level-card:nth-child(6) { animation-delay: 0.3s; }
+  .level-card:nth-child(7) { animation-delay: 0.35s; }
+
+  .highlight { color: var(--amber); }
+  .cyan { color: var(--cyan); }
+  .green { color: var(--green); }
+
+  .tag-pill {
+    display: inline-block;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-left: 0.5rem;
+  }
+
+  .tag-new { background: rgba(6,182,212,0.15); color: var(--cyan); border: 1px solid rgba(6,182,212,0.3); }
+  .tag-hot { background: rgba(239,68,68,0.15); color: var(--red); border: 1px solid rgba(239,68,68,0.3); }
+
+  .repo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.68rem;
+    color: var(--cyan);
+    text-decoration: none;
+    padding: 2px 6px;
+    border: 1px solid rgba(6,182,212,0.3);
+    border-radius: 3px;
+    margin-top: 0.4rem;
+    transition: background 0.2s;
+  }
+
+  .repo-link:hover { background: rgba(6,182,212,0.1); }
+
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 1.25rem 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Claude<span>.</span>Mastery</div>
+  <div class="header-right">
+    <div class="xp-bar-mini">
+      <div class="xp-track"><div class="xp-fill" id="xpFillMini"></div></div>
+      <span id="xpMiniLabel">0 XP</span>
+    </div>
+    <div class="rank-badge" id="rankBadge">Recruit</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Training Program · v2.0</div>
+  <h1>Master <em>Claude.ai</em><br>From Zero to Sovereign</h1>
+  <p class="hero-sub">7 levels of theory + practical missions. Earn XP, unlock ranks, and build real AI-powered workflows — from first prompt to production agent.</p>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">7</div><div class="stat-label">Levels</div></div>
+    <div class="stat"><div class="stat-num">58</div><div class="stat-label">Missions</div></div>
+    <div class="stat"><div class="stat-num">2,900</div><div class="stat-label">Total XP</div></div>
+    <div class="stat"><div class="stat-num" id="completedCount">0</div><div class="stat-label">Completed</div></div>
+  </div>
+</div>
+
+<!-- PROGRESS PANEL -->
+<div class="progress-panel">
+  <div class="xp-full-bar">
+    <div class="xp-info">
+      <div class="xp-label">Total XP Earned</div>
+      <div class="xp-value" id="totalXP">0</div>
+    </div>
+    <div class="xp-main-track">
+      <div class="xp-label">Overall Progress</div>
+      <div class="xp-main-fill-wrap">
+        <div class="xp-main-fill" id="xpMainFill" style="width:0%"></div>
+      </div>
+      <div class="milestone-dots" id="milestoneDots"></div>
+    </div>
+    <div class="streak-badge">
+      🔥 <span class="streak-num" id="streakNum">0</span>&nbsp;day streak
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('levels')">Levels</button>
+    <button class="tab" onclick="switchTab('setup')">Desktop Setup</button>
+    <button class="tab" onclick="switchTab('cheat')">Cheat Sheets</button>
+    <button class="tab" onclick="switchTab('repos')">GitHub Repos</button>
+  </div>
+
+  <!-- LEVELS TAB -->
+  <div class="tab-panel active" id="tab-levels">
+    <div class="levels-grid" id="levelsGrid"></div>
+  </div>
+
+  <!-- DESKTOP SETUP TAB -->
+  <div class="tab-panel" id="tab-setup">
+    <div class="setup-steps" id="setupSteps"></div>
+  </div>
+
+  <!-- CHEAT SHEETS TAB -->
+  <div class="tab-panel" id="tab-cheat">
+    <div class="cheat-grid" id="cheatGrid"></div>
+  </div>
+
+  <!-- REPOS TAB -->
+  <div class="tab-panel" id="tab-repos">
+    <div class="theory-grid" id="reposGrid"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-title" id="toastTitle"></div>
+  <div id="toastBody"></div>
+</div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────
+const LEVELS = [
+  {
+    id: 'l1',
+    num: '01',
+    icon: '🔰',
+    iconBg: 'rgba(245,158,11,0.15)',
+    rank: 'Recruit',
+    rankColor: '#f59e0b',
+    title: 'Command Centre Orientation',
+    desc: 'Interface mastery, model selection, plans & first mindset shifts',
+    xp: 200,
+    ringColor: '#f59e0b',
+    theory: [
+      { icon: '🧠', title: 'The Right Mindset', text: 'Claude is a thinking partner, not a search engine. Approach it with director energy: you set intent, constraints, and context — Claude executes with judgment. Vagueness is the #1 productivity killer.' },
+      { icon: '🗂️', title: 'Model Family 2026', text: 'Haiku 4.5 = speed & cost. Sonnet 4.6 = best everyday balance (most used). Opus 4.6 = deep reasoning, architecture, complex analysis. Match model to task complexity, not ego.' },
+      { icon: '📐', title: 'Context Window Physics', text: '200K token context window is your canvas. Every message re-sends full history. At 70% fill, quality degrades. At 90%+, responses become erratic. Treat it like RAM — manage it consciously.' },
+      { icon: '💰', title: 'Plans & Limits', text: 'Free: limited. Pro ($20/mo): 5x limits, ~45 msgs/5hr. Max 5x ($100): ~225 msgs/5hr + Opus. Max 20x ($200): ~900 msgs/5hr. API: pay-per-token. Start on Pro, upgrade when you hit walls.' },
+      { icon: '🎯', title: 'Session Strategy', text: 'The "silent tax": message 50 in a chat costs 25x more tokens than message 1. Sweet spot: 15–20 msgs per conversation. Always write a handoff note before starting a new chat to preserve context cheaply.' },
+      { icon: '✍️', title: 'Claude 4.x Behavior Shift', text: 'Claude 4.x takes you literally — no more inferring intent. Earlier versions expanded vague requests; 4.x does exactly what you ask, nothing more. Specificity is now mandatory, not optional.' },
+    ],
+    missions: [
+      { id: 'm1-1', name: 'First Conversation Protocol', detail: 'Start a new chat. Open with: your role, your goal, your constraints, and your desired output format. Notice how structured context changes response quality.', xp: 15 },
+      { id: 'm1-2', name: 'Model Taste Test', detail: 'Send the same complex question to Haiku and Sonnet. Compare depth, reasoning quality, and response length. Document which felt smarter.', xp: 15 },
+      { id: 'm1-3', name: 'Context Window Audit', detail: 'Start a chat, keep sending messages. Watch how Claude\'s responses shift around message 15-20. Find the degradation point — this is your personal limit signal.', xp: 20 },
+      { id: 'm1-4', name: 'Handoff Note Template', detail: 'Create your personal "chat reset" template: project name, current state, next step, key decisions, relevant files. Save it somewhere reusable.', xp: 20 },
+      { id: 'm1-5', name: 'Settings Deep-Dive', detail: 'Visit Claude Settings. Toggle: Web Search, Deep Research, Code Execution, Memory, Artifacts. Understand what each does and when to disable for focused tasks.', xp: 15 },
+    ],
+    boss: { title: 'The Blank Slate Challenge', desc: 'With zero context, ask Claude to help you plan a project. Then redo the same request with full role+goal+constraints+format context. Write a 3-sentence comparison of the outputs. Bonus: time yourself.', reward: '50 XP + OPERATOR rank unlocked' }
+  },
+  {
+    id: 'l2',
+    num: '02',
+    icon: '⚡',
+    iconBg: 'rgba(6,182,212,0.15)',
+    rank: 'Operator',
+    rankColor: '#06b6d4',
+    title: 'Prompt Engineering & Projects',
+    desc: 'Advanced prompting, Projects, Memory, Skills, and workflow design',
+    xp: 350,
+    ringColor: '#06b6d4',
+    theory: [
+      { icon: '🏗️', title: 'Anatomy of a Great Prompt', text: 'Role → Context → Task → Constraints → Output format. The POWER framework: Persona, Objective, Workflow, Examples, Result-format. Claude 4.x needs all five — it won\'t fill gaps for you.' },
+      { icon: '🔢', title: 'Few-Shot & Chain-of-Thought', text: 'Few-shot: give 2-3 examples of input→output to lock in the pattern. Chain-of-thought: add "Think step by step, checking each assumption before concluding." Effectiveness 10/10 for complex reasoning, 3/10 for simple queries.' },
+      { icon: '📁', title: 'Projects: Your Persistent Workspace', text: 'Projects give Claude persistent memory + shared instructions across conversations. Create a Project for each major focus area (e.g., "My SaaS", "Client X"). Upload reference docs once, use forever.' },
+      { icon: '🎭', title: 'Claude Skills (Oct 2025)', text: 'Skills are persistent, modular configurations — a persona + knowledge base + behavior that stays loaded. Create a "Senior Engineer" skill, a "Growth Marketer" skill, a "Legal Analyst" skill. Switch between specialized experts instantly.' },
+      { icon: '🧩', title: 'XML Structuring', text: 'Use XML tags to organize complex prompts: <context>, <instructions>, <constraints>, <examples>, <output_format>. Claude responds better to explicit structural cues than markdown headings.' },
+      { icon: '🔄', title: 'Motivated Instructions', text: 'Don\'t just state rules — explain why. "Avoid bullet points because this will be read aloud by TTS" outperforms "No bullet points." Claude generalizes better when it understands intent behind constraints.' },
+    ],
+    missions: [
+      { id: 'm2-1', name: 'Build Your First Project', detail: 'Create a Project in Claude.ai for your most important current focus. Write a system instruction (250–400 words): your role, goals, preferred communication style, what Claude should always/never do.', xp: 25 },
+      { id: 'm2-2', name: 'Few-Shot Pattern Lock', detail: 'Find a task you do repeatedly (e.g., writing emails, summarising meetings). Give Claude 3 example input→output pairs, then test on a new input. Measure consistency improvement.', xp: 20 },
+      { id: 'm2-3', name: 'Create a Skill', detail: 'In a Project, create a "specialist" skill: define persona, knowledge scope, communication style. Test it on 5 tasks. Refine based on gaps.', xp: 30 },
+      { id: 'm2-4', name: 'Chain-of-Thought Activation', detail: 'Take a problem you previously got a mediocre answer on. Add "Think step by step, surfacing assumptions at each stage" to the prompt. Compare outputs.', xp: 20 },
+      { id: 'm2-5', name: 'Extended Thinking Mode', detail: 'On a genuinely complex analytical question (not a simple fact), enable Extended Thinking. Observe how reasoning depth changes. Note: most effective for logic puzzles, multi-variable decisions, architecture choices.', xp: 25 },
+    ],
+    boss: { title: 'The Specialist Sprint', desc: 'Build a 3-skill Project: one for strategy, one for execution, one for review. Ask each the same question about your most important project. Synthesize the three perspectives into one action plan. Share the result with someone.', reward: '80 XP + ENGINEER rank unlocked' }
+  },
+  {
+    id: 'l3',
+    num: '03',
+    icon: '🛠️',
+    iconBg: 'rgba(16,185,129,0.15)',
+    rank: 'Engineer',
+    rankColor: '#10b981',
+    title: 'Token Mastery & Cost Control',
+    desc: 'Hidden tax, caching, CLAUDE.md, model routing, session management',
+    xp: 300,
+    ringColor: '#10b981',
+    theory: [
+      { icon: '💸', title: 'The Silent Compounding Tax', text: 'Every message re-sends the ENTIRE history. A 20-message conversation processes ~315K tokens — 10x what you\'d guess. Message 50 costs 25x message 1. This is why usage limits vanish "unexpectedly."' },
+      { icon: '⚡', title: 'Prompt Caching (Free Savings)', text: 'Claude caches frequently-repeated context by default. Keep your Project system instructions stable — they get cached and cost near-zero after the first call. Changing them constantly breaks the cache.' },
+      { icon: '📋', title: 'CLAUDE.md Engineering', text: 'A CLAUDE.md file in your project directory gives Claude persistent instructions every session. Community benchmarks show 63% output token reduction on verbose tasks. Keep it under 500 tokens or it costs more than it saves.' },
+      { icon: '🎚️', title: 'Context Health Thresholds', text: '0–50%: work freely. 50–70%: start attention. 70–90%: use /compact. 90%+: /clear mandatory. Quality drops measurably after 70%. MRCR accuracy falls from 93% at 256K to 76% at 1M tokens.' },
+      { icon: '🔀', title: 'Smart Model Routing', text: 'Start every session on Sonnet (80% of tasks). Switch to Opus only for: complex architecture decisions, multi-variable analysis, difficult reasoning chains. The `opusplan` pattern: Opus for planning, Sonnet for execution.' },
+      { icon: '📦', title: '3-Tier Context Strategy', text: 'Tier 1: Always-loaded (role + core rules, <200 tokens). Tier 2: Session-loaded (relevant project context). Tier 3: On-demand (specific docs only when referenced). Stop loading everything upfront.' },
+    ],
+    missions: [
+      { id: 'm3-1', name: 'Token Audit Your Workflow', detail: 'Track your next 5 conversations. Note: how long each got, where quality felt off, which messages felt wasteful. Calculate estimated tokens using: avg 400 tokens/exchange × n_messages × n_exchanges.', xp: 20 },
+      { id: 'm3-2', name: 'Write Your CLAUDE.md', detail: 'Create a CLAUDE.md file for your main project. Include: output style rules, what to avoid, format preferences, domain context. Aim for 300–450 tokens. Test before/after verbosity.', xp: 30 },
+      { id: 'm3-3', name: 'Handoff Note Workflow', detail: 'Before closing a long chat, write a 200-token handoff note: current state, key decisions made, next step, relevant file names. Paste it as message 1 of your next session. Confirm Claude understands context.', xp: 25 },
+      { id: 'm3-4', name: 'Diff-Format Code Practice', detail: 'When asking Claude to modify code, add: "Show changes as a diff, not the full file." For a 300-line file with 15 changed lines, this cuts output tokens by ~95%.', xp: 20 },
+      { id: 'm3-5', name: 'Model Switch Protocol', detail: 'For your next complex task, start with Sonnet. If you hit a reasoning wall, explicitly switch to Opus for just that analysis, then switch back. Document the quality difference and estimate cost delta.', xp: 25 },
+    ],
+    boss: { title: 'The Token Diet', desc: 'Take a workflow you run regularly that involves 20+ messages. Redesign it: apply the 3-tier context strategy, write a CLAUDE.md, and use handoff notes. Run it for 3 days. Calculate estimated token reduction.', reward: '75 XP + ARCHITECT rank unlocked' }
+  },
+  {
+    id: 'l4',
+    num: '04',
+    icon: '🏗️',
+    iconBg: 'rgba(168,85,247,0.15)',
+    rank: 'Architect',
+    rankColor: '#a855f7',
+    title: 'Artifacts, MCP & Claude Design',
+    desc: 'Interactive artifacts, MCP connectors, Claude Design, deep research',
+    xp: 350,
+    ringColor: '#a855f7',
+    theory: [
+      { icon: '⚙️', title: 'Artifacts: Beyond Chat', text: 'Artifacts are editable, shareable, persistent outputs — code, documents, interactive React components, SVGs, Mermaid diagrams. They live in a side panel, can be iterated independently, and exported. Master when to use vs inline text.' },
+      { icon: '🔌', title: 'MCP: USB for AI', text: 'Model Context Protocol connects Claude to real-world tools: Google Drive, Gmail, GitHub, Supabase, Slack, Notion, Jira. Think of MCP as giving Claude hands. One protocol, any tool. Available in both claude.ai and Desktop.' },
+      { icon: '🛡️', title: 'MCP Security (Critical)', text: '24 CVEs tracked in the MCP ecosystem. 655 malicious skills found in supply chain. Only grant servers access to what they need (least privilege). Review source code of 3rd party MCP servers before running. Use --read-only flags on databases.' },
+      { icon: '🎨', title: 'Claude Design (New Apr 2026)', text: 'Anthropic Labs product powered by Opus 4.7. Reads your codebase + design files to learn your design system. Generates polished visuals, prototypes, decks, one-pagers. Exports to Figma, Canva, PPTX, HTML. Hand off to Claude Code instantly.' },
+      { icon: '🔍', title: 'Deep Research Mode', text: 'Extended thinking + web search + tool use combined. Plans approach, executes multi-source gathering, produces long reports with citations. Use for: market analysis, competitive intel, technical deep-dives, literature reviews.' },
+      { icon: '💾', title: 'Persistent Artifact Storage', text: 'Artifacts can store and retrieve data across sessions via key-value storage API. Build journals, trackers, leaderboards, and collaborative tools that remember state. No backend needed.' },
+    ],
+    missions: [
+      { id: 'm4-1', name: 'Artifact Sprint', detail: 'Create 5 different artifact types in one session: (1) React component, (2) Mermaid diagram, (3) markdown document, (4) SVG graphic, (5) interactive data viz. Practice the iteration loop: create → refine in artifact panel.', xp: 30 },
+      { id: 'm4-2', name: 'Connect Your First MCP', detail: 'In claude.ai, connect Google Drive or Gmail MCP. Ask Claude to summarize your last 5 emails or find a specific document. Observe how it queries the tool vs answers from memory.', xp: 25 },
+      { id: 'm4-3', name: 'MCP Security Audit', detail: 'Review which MCP servers you have connected. For each: (a) Is it read-only where possible? (b) Did you review the permissions it requested? (c) Is it from a verified source? Remove or restrict any that fail checks.', xp: 20 },
+      { id: 'm4-4', name: 'Deep Research Run', detail: 'Pick a topic you need to understand deeply. Run Deep Research. Observe: how it plans, which sources it hits, how it synthesizes. Compare depth to a regular search + prompt approach.', xp: 25 },
+      { id: 'm4-5', name: 'Claude Design Experiment', detail: 'If you have Pro/Max, try Claude Design with a simple brief: a one-pager for a project or idea. Note: how it reads your context, how refinement via comments works, and export quality.', xp: 30 },
+    ],
+    boss: { title: 'The Connected Workspace', desc: 'Connect 3 MCP tools relevant to your workflow (e.g., Drive + Gmail + GitHub). Design a Claude workflow that spans all three in a single conversation — e.g., "read this doc from Drive, find related emails in Gmail, create a GitHub issue summarising the action." Time it. Compare to doing this manually.', reward: '85 XP + AGENT SMITH rank unlocked' }
+  },
+  {
+    id: 'l5',
+    num: '05',
+    icon: '🤖',
+    iconBg: 'rgba(239,68,68,0.15)',
+    rank: 'Agent Smith',
+    rankColor: '#ef4444',
+    title: 'Agent Development & Orchestration',
+    desc: 'Sub-agents, agent teams, multi-agent patterns, Claude Code SDK',
+    xp: 450,
+    ringColor: '#ef4444',
+    theory: [
+      { icon: '🧬', title: 'What is an Agent?', text: 'An agent is Claude with tools + memory + a goal that spans multiple steps. The key shift: instead of you driving each message, you define the objective and Claude drives the loop — reading, deciding, acting, checking, iterating.' },
+      { icon: '🔗', title: 'Sub-Agents vs Agent Teams', text: 'Sub-agents: fire-and-forget specialists within one session (e.g., "investigate auth system"). Agent Teams: multiple Claude Code instances in separate context windows, coordinated by a lead agent via a shared task list. Teams = true parallelism.' },
+      { icon: '🏭', title: 'Orchestration Patterns', text: 'Sequential: agent A → agent B → agent C. Parallel: lead decomposes, 3-5 specialists work simultaneously, lead merges. Hierarchical: meta-orchestrator → sub-orchestrators → worker agents. Start with 3-5 agents max — coordination cost grows fast.' },
+      { icon: '🎯', title: 'Agent Team Best Practices', text: 'Shared task list prevents duplicate work. Mark tasks in-progress before starting. Scope agents to specific directories/domains. Use git worktrees for parallel code changes. Human review before merge in production. 5-6 tasks per teammate is the sweet spot.' },
+      { icon: '📡', title: 'Claude Code SDK', text: 'The programmatic interface for building autonomous agents: sessions, environments, streaming, custom tools, file uploads, MCP server integration. Supports Node.js 18+ and Python. Enables Issue→Analysis→Implementation→PR pipelines.' },
+      { icon: '⚠️', title: 'Agent Cost Reality Check', text: 'Multi-agent is expensive and experimental — appropriate for only ~5% of use cases. Parallel agents consume tokens in parallel. Rate limits hit fast. Steve Yegge runs 3 concurrent Claude Max accounts for heavy agent workflows. Size workloads carefully.' },
+    ],
+    missions: [
+      { id: 'm5-1', name: 'Design Your First Sub-Agent', detail: 'In Claude Code (or via API), create a sub-agent with a clear single responsibility (e.g., "analyze this codebase\'s authentication flow"). Give it a role, scope, rules, and output format. Test it on a real task.', xp: 35 },
+      { id: 'm5-2', name: 'Enable Agent Teams (Experimental)', detail: 'In Claude Code settings.json, add CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=true. Create a 3-agent team for a small parallel task (e.g., research, technical review, devil\'s advocate). Observe the shared task list.', xp: 40 },
+      { id: 'm5-3', name: 'Map an Orchestration Pattern', detail: 'Take a complex task you do (e.g., writing a report, shipping a feature). Draw an orchestration diagram: what agents, what roles, what handoffs, what merge strategy. Don\'t build yet — just design it clearly.', xp: 25 },
+      { id: 'm5-4', name: 'Explore the Agent Ecosystem', detail: 'Clone or explore one of: wshobson/agents, ruvnet/ruflo, or Gas Town. Read the README, understand the orchestration pattern, identify 3 agents you could directly use for your work.', xp: 30 },
+      { id: 'm5-5', name: 'Build a 2-Agent Pipeline', detail: 'Create a simple 2-agent pipeline: Agent 1 analyzes a document and extracts key points → Agent 2 uses those key points to draft an executive summary. Run it on a real document from your work.', xp: 45 },
+    ],
+    boss: { title: 'The Agent Army', desc: 'Design and deploy a 3-agent team for a real deliverable in your work. Define: team lead role, 3 specialist roles, task decomposition, shared task list structure, merge strategy. Run it end-to-end. Document: total time, total tokens (approximate), quality vs solo effort, what broke.', reward: '100 XP + SECTOR EXPERT rank unlocked' }
+  },
+  {
+    id: 'l6',
+    num: '06',
+    icon: '🏥',
+    iconBg: 'rgba(245,158,11,0.1)',
+    rank: 'Sector Expert',
+    rankColor: '#f59e0b',
+    title: 'Industry & Sector Mastery',
+    desc: 'Healthcare, Legal, Finance, Creative — sector-specific workflows and compliance',
+    xp: 300,
+    ringColor: '#f59e0b',
+    theory: [
+      { icon: '🏥', title: 'Healthcare & Life Sciences', text: 'Claude for Healthcare: HIPAA-ready, CMS Coverage Database connector, ICD-10, PubMed (35M+ papers), FHIR dev skill, prior auth review templates. Use cases: clinical documentation, R&D hypothesis, prior auth acceleration, regulatory submissions. Always keep human in decision loop.' },
+      { icon: '⚖️', title: 'Legal', text: 'Large context window = full contract analysis. Robin AI uses Claude for contract evaluation and alternative language suggestions. Use cases: document summarisation, contract comparison, clause extraction, compliance gap analysis, case research. Claude\'s consistency beats random associate quality.' },
+      { icon: '📈', title: 'Finance & Risk', text: 'Constitutional AI = auditability. Use cases: market research, regulatory compliance, risk modeling, financial report synthesis, fraud detection support, investor memo drafting. Claude\'s transparent reasoning helps with audit requirements.' },
+      { icon: '🎨', title: 'Creative & Marketing', text: 'Claude Design for visual work. Skills for brand voice consistency. Use cases: campaign ideation, multi-format content, brand voice enforcement, A/B variant generation (30 min → 30 sec per variant with Claude workflows + Figma API). Creative studios using Claude report 92% planning AI integration.' },
+      { icon: '🏗️', title: 'Engineering & Product', text: '64% of software dev queries are work-related. Use cases: architecture review, code quality, test generation, documentation, PR summaries, incident analysis. CRED (fintech) achieved 2x faster feature delivery + 10% better test coverage with Claude Code.' },
+      { icon: '🔐', title: 'Compliance Framework', text: 'Data minimization principle: only pass the data the AI task requires — not full records when fields suffice. Audit trail generation is mandatory infrastructure, not optional. Human review stays in decision loop for clinical, legal, financial outputs.' },
+    ],
+    missions: [
+      { id: 'm6-1', name: 'Your Sector Analysis', detail: 'Identify your primary industry. List 5 specific tasks you do weekly that Claude could accelerate. For each: what data goes in, what output comes out, is there a compliance consideration?', xp: 20 },
+      { id: 'm6-2', name: 'Build a Sector-Specific Skill', detail: 'Create a Claude Skill tailored to your industry: e.g., "Legal Contract Analyst" with clauses to flag, risk signals to surface, output format (clause → risk → recommendation). Test on a real document.', xp: 35 },
+      { id: 'm6-3', name: 'Document Intelligence Run', detail: 'Upload a long industry document (contract, report, research paper, regulation). Ask Claude to: (1) extract key obligations/findings, (2) flag risks/gaps, (3) draft 5 follow-up questions an expert would ask.', xp: 25 },
+      { id: 'm6-4', name: 'Competitive Intel Workflow', detail: 'Use Deep Research + Web Search to build a competitor analysis for your space. Prompt: "Research [competitor], covering: positioning, pricing, recent moves, weaknesses, and what customers say on forums." Structure the output as a battle card.', xp: 30 },
+      { id: 'm6-5', name: 'Compliance Checklist Build', detail: 'For your sector, build a Claude-assisted compliance checklist: list the top 5 regulatory requirements, have Claude generate audit questions for each, test it on a real scenario. Identify where human review is mandatory.', xp: 25 },
+    ],
+    boss: { title: 'The Sector Sprint', desc: 'Pick your most painful weekly workflow in your industry. Map it end-to-end. Redesign it with Claude at the center: which steps get automated, which stay human, what data flows where, what the output looks like. Build a working prototype. Measure time saved on first run.', reward: '75 XP + SOVEREIGN rank unlocked' }
+  },
+  {
+    id: 'l7',
+    num: '07',
+    icon: '👑',
+    iconBg: 'rgba(245,158,11,0.2)',
+    rank: 'Sovereign',
+    rankColor: '#fbbf24',
+    title: 'Art of the Possible & Idea-to-Production',
+    desc: 'Full-stack AI workflows, startup velocity, orchestration at scale, what\'s next',
+    xp: 950,
+    ringColor: '#fbbf24',
+    theory: [
+      { icon: '🚀', title: 'Idea-to-Production Velocity', text: 'Claude Code hit $1B ARR in 6 months. Its lead ran 100% AI-coded tasks for 30 days straight. Founders use Claude from prototyping landing pages to analyzing competitor pricing. The new bottleneck: your ability to direct agents, not write code.' },
+      { icon: '🏭', title: 'AI-Native Studio Pattern', text: 'Claude as central brain, orchestrating specialised tools: ElevenLabs (voice) → Kling AI (video) → Topaz (upscaling). One creative workflow going from brief to ad variant in 30 seconds (was 30 minutes). 60x speed-up is real.' },
+      { icon: '🤔', title: 'The Director Mindset at Scale', text: '"Execution is becoming commoditized. Direction is not." Your competitive advantage: knowing what to build, for whom, with what constraints — not how to code it. Claude compresses the execution gap. Your judgment gap is the moat.' },
+      { icon: '🔮', title: 'What\'s Coming Next', text: 'Claude Design rolling out widely. Managed Agents API (sessions, environments, vault credentials). Extended autonomous task horizons. Claude in Chrome (browser agent), Claude in Excel/PowerPoint. The platform is becoming a full OS.' },
+      { icon: '🌍', title: 'The Solopreneur Equation', text: '20% of solopreneurs now earn $100K–$300K with zero employees. 58% of small businesses use AI regularly. Claude handles: prototyping, customer analysis, content, code review, financial modeling. You become the CEO of an AI team.' },
+      { icon: '📊', title: 'Measuring ROI', text: 'Track: time saved per task type, quality delta (human-rated), error rate, iteration cycles. Marketing teams using Claude report $5.44 return per $1 spent. Track your own ratio after 30 days to optimize which tasks deserve AI-first treatment.' },
+    ],
+    missions: [
+      { id: 'm7-1', name: 'Map Your AI-Native Workflow', detail: 'Take your most important project. Map every step from idea → shipped. Mark each with: (A) AI-first, (H) Human-only, (HwA) Human with AI assist. Redesign the A steps as specific Claude prompts or agent workflows.', xp: 40 },
+      { id: 'm7-2', name: 'Ship Something in 24 Hours', detail: 'Use Claude (claude.ai or Claude Code) to build something real and shippable in 24 hours — a landing page, a tool, an analysis, a report, an automation. Deploy it somewhere. The constraint is real: 24 hours, production quality.', xp: 100 },
+      { id: 'm7-3', name: 'Build a Personal AI Ops Stack', detail: 'Design your personal AI stack: (1) which Claude Projects/Skills you\'ll maintain, (2) which MCP connections you\'ll keep active, (3) your token budget per day, (4) your handoff note template, (5) which tasks are never AI-first.', xp: 50 },
+      { id: 'm7-4', name: 'Teach It to Someone', detail: 'Pick one thing you learned in this program that changed how you work. Teach it to a colleague, write a LinkedIn post, or record a 3-minute Loom. Teaching = the highest form of learning validation.', xp: 60 },
+      { id: 'm7-5', name: 'The 30-Day AI Audit', detail: 'Commit to a 30-day AI-first experiment: every task you encounter, ask first "could Claude do 80% of this?" Track tasks, time, quality ratings. At the end, calculate your personal ROI. Share the number.', xp: 80 },
+    ],
+    boss: { title: 'The Sovereign Challenge', desc: 'Design and partially execute your personal "AI company": a real goal, a Claude-orchestrated workflow to achieve it, with at least one multi-step automation running autonomously. You are the CEO. Claude is the team. Document the org chart (which Skill/Agent does what), the workflow, and the first real output it produced. This is your capstone.', reward: '250 XP + 👑 SOVEREIGN badge + program completion' }
+  }
+];
+
+const DESKTOP_SETUP = [
+  {
+    num: '00',
+    title: 'The Right Mindset Before You Configure',
+    body: `Before touching any settings, internalize these principles:\n\n<strong>Think in workflows, not messages.</strong> Claude Desktop isn't a chatbot you talk to — it's a workspace you configure once and leverage forever. Every MCP you connect, every Project you create, every Skill you define compounds over time.\n\n<strong>Principle of least privilege.</strong> Only connect what you actively need. Unused MCP servers add context overhead on every message even when you don't invoke them — remove servers you haven't used in 7+ days.\n\n<strong>Stable > clever.</strong> Keep your Project system instructions consistent. They get cached after the first call, costing near-zero on subsequent messages. Constantly tweaking them breaks the cache and costs more.`,
+    code: null
+  },
+  {
+    num: '01',
+    title: 'Install Claude Desktop',
+    body: `Download the latest Claude Desktop from <strong>claude.ai/download</strong>. Available for macOS (Apple Silicon + Intel) and Windows. Always keep it updated — new releases ship MCP improvements, bug fixes, and new features weekly.\n\nAfter install: sign in with your Claude.ai account. Your Projects, conversations, and Skills sync automatically across Desktop and web.`,
+    code: null
+  },
+  {
+    num: '02',
+    title: 'Locate Your Config File',
+    body: `Claude Desktop reads MCP servers from a JSON config file. The location differs by OS. Open it via <strong>Settings → Developer → Edit Config</strong> (creates the file if missing).`,
+    code: `# macOS
+~/Library/Application Support/Claude/claude_desktop_config.json
+
+# Windows
+%APPDATA%\\Claude\\claude_desktop_config.json`
+  },
+  {
+    num: '03',
+    title: 'Configure Your First MCP Server',
+    body: `Start with the <strong>Filesystem MCP</strong> — the safest and most educational first server. It gives Claude access to read/write specific directories you allow. Always scope to only the folders you need.`,
+    code: `{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/yourname/projects",
+        "/Users/yourname/documents"
+      ]
+    }
+  }
+}`
+  },
+  {
+    num: '04',
+    title: 'Add GitHub & Supabase MCP',
+    body: `<strong>GitHub MCP</strong>: interact with repos, issues, PRs, code. Use the official Go-based server (v1.0.0, April 2026) — the old npm package was archived.\n\n<strong>Supabase MCP</strong>: query your database, run migrations, inspect schema. Use <code>--read-only</code> unless you specifically need writes. Never use your service role key with an AI.`,
+    code: `{
+  "mcpServers": {
+    "github": {
+      "command": "docker",
+      "args": ["run","-i","--rm","-e",
+        "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "ghcr.io/github/github-mcp-server"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "ghp_your_token"
+      }
+    },
+    "supabase": {
+      "command": "npx",
+      "args": ["-y","@supabase/mcp-server-supabase@latest",
+        "--read-only",
+        "--project-ref=your-project-ref"],
+      "env": {
+        "SUPABASE_ACCESS_TOKEN": "sbp_your_token"
+      }
+    }
+  }
+}`
+  },
+  {
+    num: '05',
+    title: 'Use Desktop Extensions (.dxt) — the Easy Way',
+    body: `For MCP servers published in the official directory, skip JSON editing entirely. In Claude Desktop: <strong>Settings → Extensions → Browse Extensions</strong>. One-click install, Anthropic-reviewed tools, no PATH issues.\n\nUse .dxt extensions for: vetted community tools, official Anthropic integrations.\nUse JSON config for: custom/private servers, servers needing environment variables, fine-grained access control.`,
+    code: null
+  },
+  {
+    num: '06',
+    title: 'Verify Your Setup',
+    body: `After saving the config and <strong>fully quitting + relaunching</strong> Claude Desktop (not just minimize), check the bottom of a new chat window. You should see a <strong>hammer icon 🔨</strong> with a count of available tools.\n\nClick the hammer to see all loaded tools. If a server doesn't appear: check that you used full executable paths (Claude launches with a minimal PATH — npx may not resolve without the full path).`,
+    code: `# Find full path to npx (macOS/Linux)
+which npx
+# → /usr/local/bin/npx  ← use this in your config, not "npx"
+
+# Windows
+where npx
+# → C:\\Program Files\\nodejs\\npx.cmd`
+  },
+  {
+    num: '07',
+    title: 'Configure Your First Project',
+    body: `Now set up your persistent workspace in Claude.ai (syncs to Desktop). Go to <strong>Projects → New Project</strong>. Write your system instruction — this is the single highest-leverage configuration you can do:\n\n<strong>Include:</strong> your role and expertise, your primary goals for this Project, your preferred output style, what Claude should always/never do, domain-specific terminology or context, and any relevant file references.`,
+    code: `# Great Project System Instruction Template:
+
+You are working with [YOUR NAME], a [YOUR ROLE].
+
+Context: [2-3 sentences about the project/domain]
+
+Communication style:
+- Responses should be [concise/detailed]
+- Default format: [prose/structured/code]
+- Avoid: [bullet points / lengthy preambles / caveats]
+
+Always:
+- [Specific behavior 1]
+- [Specific behavior 2]
+
+Never:
+- [Anti-pattern 1]
+- [Anti-pattern 2]
+
+Current priority: [what you're focused on right now]`
+  },
+  {
+    num: '08',
+    title: 'Security Hardening Checklist',
+    body: `Before going into daily use, run this security check:\n\n<strong>✓ MCP permissions scoped?</strong> Each server only accesses what it needs.\n<strong>✓ No service role keys?</strong> Use personal access tokens with minimum required scopes.\n<strong>✓ 3rd party servers reviewed?</strong> Check source code of any community MCP server before running it.\n<strong>✓ Unused servers removed?</strong> Every active server adds context overhead.\n<strong>✓ Sensitive paths excluded?</strong> Never give filesystem access to ~/.ssh, secret stores, or prod configs.\n\nThe community tracks known bad MCP servers. Check: github.com/FlorianBruniaux/claude-code-ultimate-guide for the threat database.`,
+    code: null
+  },
+  {
+    num: '09',
+    title: 'Daily Workflow Setup',
+    body: `Your daily Claude Desktop session protocol:\n\n<strong>Morning:</strong> Open Desktop, navigate to your primary Project. Check that your system instruction is current. Start your first task with a fresh conversation — not a continuation from yesterday unless the context is essential.\n\n<strong>During work:</strong> Monitor the context indicator if available. Start new chats for new topics. Write 3-line handoff notes when closing long conversations.\n\n<strong>Weekly:</strong> Audit your MCP connections (remove unused). Review and refine Project system instructions. Check for Claude Desktop updates.`,
+    code: null
+  }
+];
+
+const CHEAT_SHEETS = [
+  {
+    title: '⚡ Prompt Power Moves',
+    items: [
+      { key: 'Role-first', val: 'Start with "You are a [expert role] helping me [specific task]"' },
+      { key: 'XML structure', val: 'Wrap sections in <context>, <task>, <constraints>, <format> tags' },
+      { key: 'Motivated rules', val: 'Add "because [reason]" to every constraint — Claude generalizes better' },
+      { key: 'Few-shot lock', val: 'Give 2-3 examples: "Input: X → Output: Y. Now do: Z"' },
+      { key: 'Think aloud', val: '"Think step by step, surfacing assumptions at each stage before concluding"' },
+      { key: 'Extended thinking', val: 'Add to prompt for complex reasoning. 10/10 for logic, 3/10 for simple' },
+      { key: 'Format explicit', val: 'Always specify: "respond in [prose/JSON/table/numbered list]"' },
+    ]
+  },
+  {
+    title: '💰 Token Optimization',
+    items: [
+      { key: '15-20 msg rule', val: 'Start a new chat after 15-20 messages — beyond that you pay compound tax' },
+      { key: 'Handoff note', val: '200-token summary beats 30K tokens of chat history. Write it before closing' },
+      { key: 'Diff not full file', val: '"Show changes as a diff, not the full file" — saves 90%+ on code edits' },
+      { key: 'Minimal first', val: '"Give me the bare working version first, no edge cases" — iterate from lean' },
+      { key: 'CLAUDE.md', val: 'Keep under 500 tokens. Above that, input overhead exceeds output savings' },
+      { key: 'Sonnet default', val: 'Start on Sonnet. Switch to Opus only for complex reasoning. Switch back.' },
+      { key: 'Cache stability', val: 'Keep Project instructions stable — they get cached. Constant changes break cache' },
+    ]
+  },
+  {
+    title: '🤖 Agent Commands',
+    items: [
+      { key: '/compact', val: 'Summarize conversation, replace history with compressed version' },
+      { key: '/clear', val: 'Mandatory at 90%+ context. Fresh start preserving only what you explicitly paste' },
+      { key: '/rewind', val: 'Open checkpoint menu — restore conversation, code, or both to any prior state' },
+      { key: '/add-dir', val: 'Add a directory to Claude Code session scope mid-conversation' },
+      { key: 'opusplan', val: 'Model alias: Opus for planning phase, auto-switches to Sonnet for execution' },
+      { key: 'Subagent invoke', val: '"Use a subagent to investigate X without cluttering this conversation"' },
+      { key: 'Agent team', val: 'CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=true in settings.json' },
+    ]
+  },
+  {
+    title: '🏗️ Project Setup Codes',
+    items: [
+      { key: 'System instruction', val: 'Role + goals + style + always/never + current priority = max ROI' },
+      { key: 'Skill creation', val: 'Projects → Skills → define persona + knowledge + behavior pattern' },
+      { key: 'CLAUDE.md tiers', val: 'Global (~/.claude/): general prefs. Project-level: project rules. Subdir: specific' },
+      { key: 'Context tiers', val: 'Tier 1: always-on (<200 tok). Tier 2: session. Tier 3: on-demand only' },
+      { key: 'MCP hammer check', val: 'After config + full restart: look for 🔨 icon in chat. Click to verify tools' },
+      { key: 'Cache check', val: '/cost in Claude Code shows if prompt caching is working correctly' },
+    ]
+  },
+  {
+    title: '🏥 Industry Accelerators',
+    items: [
+      { key: 'Healthcare', val: 'Use "Claude for Healthcare" — HIPAA-ready + CMS + ICD-10 + PubMed connectors' },
+      { key: 'Legal docs', val: '"Extract: (1) obligations, (2) risk clauses, (3) missing provisions, (4) next steps"' },
+      { key: 'Finance', val: '"Analyze [doc]. For each claim: confidence 1-10, supporting data, counter-scenario"' },
+      { key: 'Long doc', val: '"Summarize section by section, then give me the 5 most important insights overall"' },
+      { key: 'Compliance', val: '"List top 5 requirements for [regulation]. For each: audit question + failure signal"' },
+      { key: 'Battle card', val: '"Research [competitor]: positioning / pricing / weaknesses / customer complaints"' },
+    ]
+  },
+  {
+    title: '🔒 Security Checklist',
+    items: [
+      { key: 'Least privilege', val: 'Each MCP server only accesses directories/APIs it strictly needs' },
+      { key: 'No service keys', val: 'Use personal access tokens with minimum scopes, not service role keys' },
+      { key: 'Review code', val: 'Read source of any 3rd party MCP server before running it locally' },
+      { key: 'Remove unused', val: 'Inactive MCP servers add context overhead on every message. Prune weekly.' },
+      { key: 'Threat DB', val: 'Check FlorianBruniaux/claude-code-ultimate-guide threat-db.yaml for known bad servers' },
+      { key: 'Read-only default', val: 'Add --read-only to database MCP servers unless writes are explicitly needed' },
+    ]
+  }
+];
+
+const REPOS = [
+  { icon: '📋', title: 'claude-token-efficient', desc: 'Single CLAUDE.md that reduces output verbosity by ~63% on output-heavy workflows. Drop-in, no code changes.', url: 'https://github.com/drona23/claude-token-efficient', tag: 'Token Optimization' },
+  { icon: '🔬', title: 'token-optimizer', desc: 'Detects ghost tokens, context rot, retry loops. Adds nudges when context quality degrades. 7 health signals.', url: 'https://github.com/alexgreensh/token-optimizer', tag: 'Token Optimization' },
+  { icon: '🤖', title: 'wshobson/agents', desc: '184 specialized agents, 16 multi-agent orchestrators, 150 skills, 78 plugins for Claude Code. Production-ready.', url: 'https://github.com/wshobson/agents', tag: 'Agent Development' },
+  { icon: '🌊', title: 'ruflo', desc: 'Leading agent orchestration platform for Claude. Multi-agent swarms, RAG integration, native Claude Code integration.', url: 'https://github.com/ruvnet/ruflo', tag: 'Orchestration' },
+  { icon: '📖', title: 'claude-prompt-engineering-guide', desc: 'Comprehensive guide for professional Claude prompts with MCP, Skills, Superpowers. Updated weekly by AI agent.', url: 'https://github.com/ThamJiaHe/claude-prompt-engineering-guide', tag: 'Prompting' },
+  { icon: '🛡️', title: 'claude-code-ultimate-guide', desc: 'Beginner to power user. Security threat DB, 24 CVEs tracked, 655 malicious skills flagged. Includes cheatsheet + quizzes.', url: 'https://github.com/FlorianBruniaux/claude-code-ultimate-guide', tag: 'Security' },
+  { icon: '🔍', title: 'claude-code-system-prompts', desc: 'All parts of Claude Code\'s system prompt reverse-engineered. 24 tool descriptions, sub-agent prompts. Updated per release.', url: 'https://github.com/Piebald-AI/claude-code-system-prompts', tag: 'Under the Hood' },
+  { icon: '🎓', title: 'prompt-eng-interactive-tutorial', desc: 'Anthropic\'s official interactive prompt engineering tutorial. 9 chapters + exercises + answer keys.', url: 'https://github.com/anthropics/prompt-eng-interactive-tutorial', tag: 'Official' },
+  { icon: '🏗️', title: 'InsForge', desc: 'Context engineering layer that cut token usage from 10.4M to 3.7M (3x) and errors from 10 to 0 in one swap.', url: 'https://github.com/insforge', tag: 'Token Optimization' },
+];
+
+// ─── STATE ──────────────────────────────────────────────────
+const STATE_KEY = 'claude_mastery_v2';
+let state = JSON.parse(localStorage.getItem(STATE_KEY) || '{"missions":{},"streak":0,"lastDate":null}');
+
+function saveState() {
+  localStorage.setItem(STATE_KEY, JSON.stringify(state));
+}
+
+function getCompletedMissions() {
+  return Object.values(state.missions).filter(Boolean).length;
+}
+
+function getTotalXP() {
+  let xp = 0;
+  LEVELS.forEach(level => {
+    level.missions.forEach(m => {
+      if (state.missions[m.id]) xp += m.xp;
+    });
+  });
+  return xp;
+}
+
+function getLevelProgress(level) {
+  const done = level.missions.filter(m => state.missions[m.id]).length;
+  return { done, total: level.missions.length, pct: level.missions.length ? (done / level.missions.length) : 0 };
+}
+
+function getCurrentRank() {
+  const xp = getTotalXP();
+  if (xp >= 2400) return 'SOVEREIGN';
+  if (xp >= 1650) return 'SECTOR EXPERT';
+  if (xp >= 1200) return 'AGENT SMITH';
+  if (xp >= 850) return 'ARCHITECT';
+  if (xp >= 550) return 'ENGINEER';
+  if (xp >= 200) return 'OPERATOR';
+  return 'RECRUIT';
+}
+
+// ─── RENDER ─────────────────────────────────────────────────
+function renderAll() {
+  renderLevels();
+  renderSetup();
+  renderCheatSheets();
+  renderRepos();
+  updateXP();
+}
+
+function updateXP() {
+  const xp = getTotalXP();
+  const maxXP = 2900;
+  const pct = Math.min(100, (xp / maxXP) * 100);
+  const rank = getCurrentRank();
+  const completed = getCompletedMissions();
+
+  document.getElementById('totalXP').textContent = xp + ' XP';
+  document.getElementById('xpMiniLabel').textContent = xp + ' XP';
+  document.getElementById('rankBadge').textContent = rank;
+  document.getElementById('xpMainFill').style.width = pct + '%';
+  document.getElementById('xpFillMini').style.width = pct + '%';
+  document.getElementById('completedCount').textContent = completed;
+
+  // milestone dots
+  const dots = document.getElementById('milestoneDots');
+  dots.innerHTML = '';
+  LEVELS.forEach(level => {
+    const p = getLevelProgress(level);
+    const dot = document.createElement('div');
+    dot.className = 'mdot' + (p.done === p.total && p.total > 0 ? ' earned' : '');
+    dot.title = level.rank;
+    dots.appendChild(dot);
+  });
+
+  // streak
+  const today = new Date().toDateString();
+  if (state.lastDate !== today && completed > 0) {
+    state.streak = (state.lastDate === new Date(Date.now()-86400000).toDateString()) ? (state.streak || 0) + 1 : 1;
+    state.lastDate = today;
+    saveState();
+  }
+  document.getElementById('streakNum').textContent = state.streak || 0;
+}
+
+function renderLevels() {
+  const grid = document.getElementById('levelsGrid');
+  grid.innerHTML = '';
+
+  LEVELS.forEach((level, idx) => {
+    const prog = getLevelProgress(level);
+    const isComplete = prog.done === prog.total && prog.total > 0;
+    const hasAny = prog.done > 0;
+
+    const card = document.createElement('div');
+    card.className = 'level-card' + (isComplete ? ' completed' : hasAny ? ' active-level' : ' unlocked');
+    card.id = 'lc-' + level.id;
+
+    // Ring SVG
+    const circumference = 2 * Math.PI * 14;
+    const dashOffset = circumference * (1 - prog.pct);
+
+    card.innerHTML = `
+      <div class="level-header" onclick="toggleLevel('${level.id}')">
+        <div class="level-num">${level.num}</div>
+        <div class="level-icon" style="background:${level.iconBg}">${level.icon}</div>
+        <div class="level-meta">
+          <div class="level-rank" style="color:${level.rankColor}">${level.rank}</div>
+          <div class="level-title">${level.title}</div>
+          <div class="level-desc">${level.desc}</div>
+        </div>
+        <div class="level-right">
+          <div class="level-xp">
+            <strong>${level.xp}</strong>XP available
+          </div>
+          <div class="level-progress-ring">
+            <svg class="ring-svg" width="36" height="36" viewBox="0 0 36 36">
+              <circle class="ring-bg" cx="18" cy="18" r="14"/>
+              <circle class="ring-fill" cx="18" cy="18" r="14"
+                stroke="${isComplete ? 'var(--green)' : level.ringColor}"
+                stroke-dasharray="${circumference}"
+                stroke-dashoffset="${dashOffset}"/>
+            </svg>
+          </div>
+          <div class="chevron">▼</div>
+        </div>
+      </div>
+      <div class="level-body">
+        <div class="section-label">// Theory</div>
+        <div class="theory-grid">
+          ${level.theory.map(t => `
+            <div class="theory-card">
+              <div class="theory-icon">${t.icon}</div>
+              <div class="theory-title">${t.title}</div>
+              <div class="theory-text">${t.text}</div>
+            </div>
+          `).join('')}
+        </div>
+        <hr class="divider">
+        <div class="section-label">// Practical Missions — complete to earn XP</div>
+        <div class="mission-list">
+          ${level.missions.map(m => `
+            <div class="mission-item ${state.missions[m.id] ? 'done' : ''}" onclick="toggleMission('${m.id}', ${m.xp}, '${level.rank}')">
+              <div class="mission-check">${state.missions[m.id] ? '✓' : ''}</div>
+              <div class="mission-text">
+                <div class="mission-name">${m.name}</div>
+                <div class="mission-detail">${m.detail}</div>
+              </div>
+              <div class="mission-xp">+${m.xp} XP</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="boss-card">
+          <div class="boss-header">
+            <div class="boss-tag">Boss Challenge</div>
+            <div class="boss-title">⚔️ ${level.boss.title}</div>
+          </div>
+          <div class="boss-desc">${level.boss.desc}</div>
+          <div class="boss-reward">🏆 Reward: ${level.boss.reward}</div>
+        </div>
+      </div>
+    `;
+
+    grid.appendChild(card);
+  });
+}
+
+function toggleLevel(id) {
+  const card = document.getElementById('lc-' + id);
+  const isOpen = card.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.level-card.open').forEach(c => c.classList.remove('open'));
+  if (!isOpen) card.classList.add('open');
+}
+
+function toggleMission(id, xp, rank) {
+  const wasDone = state.missions[id];
+  state.missions[id] = !wasDone;
+  saveState();
+
+  if (!wasDone) {
+    showToast('✅ Mission Complete', `+${xp} XP earned · ${rank} track`);
+  }
+
+  renderLevels();
+  updateXP();
+}
+
+function renderSetup() {
+  const container = document.getElementById('setupSteps');
+  container.innerHTML = DESKTOP_SETUP.map((step, i) => `
+    <div class="setup-step">
+      <div class="step-num-col">
+        <div class="step-circle">${step.num}</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">${step.title}</div>
+        <div class="step-body">${step.body.replace(/\n/g, '<br>')}</div>
+        ${step.code ? `<div class="code-block">${escapeHtml(step.code)}</div>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderCheatSheets() {
+  const grid = document.getElementById('cheatGrid');
+  grid.innerHTML = CHEAT_SHEETS.map(sheet => `
+    <div class="cheat-card">
+      <div class="cheat-header">${sheet.title}</div>
+      <div class="cheat-body">
+        ${sheet.items.map(item => `
+          <div class="cheat-row">
+            <div class="cheat-key">${item.key}</div>
+            <div class="cheat-val">${item.val}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderRepos() {
+  const grid = document.getElementById('reposGrid');
+  grid.innerHTML = REPOS.map(repo => `
+    <div class="theory-card">
+      <div class="theory-icon">${repo.icon}</div>
+      <div class="theory-title">${repo.title} <span class="tag-pill tag-new">${repo.tag}</span></div>
+      <div class="theory-text">${repo.desc}</div>
+      <a class="repo-link" href="${repo.url}" target="_blank">⎋ View on GitHub</a>
+    </div>
+  `).join('');
+}
+
+// ─── UI HELPERS ─────────────────────────────────────────────
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach((t, i) => {
+    const names = ['levels','setup','cheat','repos'];
+    t.classList.toggle('active', names[i] === name);
+  });
+  document.querySelectorAll('.tab-panel').forEach(p => {
+    p.classList.toggle('active', p.id === 'tab-' + name);
+  });
+}
+
+let toastTimer;
+function showToast(title, body) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastTitle').textContent = title;
+  document.getElementById('toastBody').textContent = body;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ─── INIT ────────────────────────────────────────────────────
+renderAll();
+</script>
+</body>
+</html>
